@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PianoFall – Học piano kiểu Synthesia</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🎹</span>
+      <span class="brand-name">PianoFall</span>
+    </div>
+
+    <div class="song-info">
+      <span id="song-name">Chưa có bài nhạc</span>
+      <span id="midi-status" class="midi-status" title="Trạng thái đàn MIDI">⏳ MIDI…</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-open" class="btn primary">📂 Mở file .mid</button>
+      <button id="btn-demo" class="btn">▶ Bài demo</button>
+      <input type="file" id="file-input" accept=".mid,.midi" hidden />
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="canvas"></canvas>
+    <div id="drop-hint" class="drop-hint hidden">Thả file .mid vào đây</div>
+    <div id="practice-hud" class="practice-hud hidden"></div>
+  </main>
+
+  <footer class="controls">
+    <button id="btn-play" class="btn play-btn" title="Phát / Tạm dừng (Space)">▶</button>
+    <button id="btn-restart" class="btn" title="Về đầu bài">⏮</button>
+
+    <div class="seek-wrap">
+      <span id="time-cur" class="time">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" />
+      <span id="time-total" class="time">0:00</span>
+    </div>
+
+    <label class="ctl">
+      Chế độ
+      <select id="mode">
+        <option value="listen">🎧 Nghe</option>
+        <option value="practice">🎓 Tập chờ phím</option>
+      </select>
+    </label>
+
+    <label class="ctl">
+      Tốc độ <span id="speed-val">100%</span>
+      <input type="range" id="speed" min="25" max="150" value="100" step="5" />
+    </label>
+
+    <label class="ctl">
+      Âm lượng
+      <input type="range" id="volume" min="0" max="100" value="80" />
+    </label>
+
+    <div id="tracks" class="tracks"></div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
